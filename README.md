@@ -1,3 +1,4 @@
+
 # Bithora: cryptocurrency market and simulated-portfolio dashboard
 
 An original portfolio project (not affiliated with any exchange): a dark, responsive crypto dashboard built with **Flask, SQLAlchemy, MySQL, Bootstrap 5 and Chart.js**, using the **CoinGecko API** for market data.
