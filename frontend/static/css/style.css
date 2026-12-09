@@ -1,0 +1,59 @@
+:root {
+  --cx-bg: #0a0e1c; --cx-panel: #11172b; --cx-panel-2: #172036; --cx-line: #232d4a;
+  --cx-text: #e6e8f0; --cx-muted: #8b95b3; --cx-up: #16c784; --cx-down: #ea3943; --cx-accent: #f0b90b;
+  --bs-body-bg: var(--cx-bg); --bs-body-color: var(--cx-text); --bs-border-color: var(--cx-line);
+}
+body { background: var(--cx-bg); color: var(--cx-text); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+.text-secondary { color: var(--cx-muted) !important; }
+.brand { font-weight: 700; font-size: 1.35rem; letter-spacing: .2px; color: var(--cx-text); text-decoration: none; }
+.brand-accent { color: var(--cx-up); }
+.text-up { color: var(--cx-up); } .text-down { color: var(--cx-down); }
+.num { font-variant-numeric: tabular-nums; }
+a { color: inherit; }
+
+/* layout */
+.cx-sidebar { position: fixed; inset: 0 auto 0 0; width: 240px; background: var(--cx-panel); border-right: 1px solid var(--cx-line);
+  padding: 1.25rem 1rem; z-index: 1040; transform: translateX(-100%); transition: transform .2s ease; display: flex; flex-direction: column; }
+body.sidebar-open .cx-sidebar { transform: none; }
+.cx-main { min-height: 100vh; }
+.cx-nav a { display: flex; gap: .75rem; align-items: center; padding: .6rem .8rem; margin-bottom: .2rem; border-radius: 8px;
+  color: var(--cx-muted); text-decoration: none; }
+.cx-nav a:hover { background: var(--cx-panel-2); color: var(--cx-text); }
+.cx-nav a.active { background: var(--cx-panel-2); color: var(--cx-text); box-shadow: inset 3px 0 0 var(--cx-up); }
+.cx-topbar { border-bottom: 1px solid var(--cx-line); background: var(--cx-bg); position: sticky; top: 0; z-index: 1030; }
+.cx-content { padding: 1.5rem; max-width: 1280px; }
+
+/* components */
+.cx-card { background: var(--cx-panel); border: 1px solid var(--cx-line); border-radius: 12px; }
+.cx-stat-label { color: var(--cx-muted); font-size: .85rem; }
+.cx-stat-value { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.table { --bs-table-bg: transparent; --bs-table-color: var(--cx-text); --bs-table-border-color: var(--cx-line); margin: 0; }
+.table thead th { color: var(--cx-muted); font-weight: 500; font-size: .85rem; border-bottom-color: var(--cx-line); white-space: nowrap; }
+.table tbody tr:hover { background: var(--cx-panel-2); }
+.table td, .table th { vertical-align: middle; font-variant-numeric: tabular-nums; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--cx-text); }
+.form-control, .form-select { background: var(--cx-panel-2); border-color: var(--cx-line); color: var(--cx-text); }
+.form-control:focus, .form-select:focus { background: var(--cx-panel-2); color: var(--cx-text); border-color: var(--cx-up); box-shadow: 0 0 0 .2rem rgba(22,199,132,.2); }
+.btn-up { background: var(--cx-up); border-color: var(--cx-up); color: #04130d; font-weight: 600; }
+.btn-up:hover { background: #12b076; border-color: #12b076; color: #04130d; }
+.btn-down { background: var(--cx-down); border-color: var(--cx-down); color: #fff; font-weight: 600; }
+.btn-down:hover { background: #d22f39; border-color: #d22f39; color: #fff; }
+.btn-ghost { background: transparent; border: 1px solid var(--cx-line); color: var(--cx-muted); }
+.btn-ghost:hover, .btn-ghost.active { border-color: var(--cx-up); color: var(--cx-text); }
+.watch-btn { background: none; border: 0; color: var(--cx-muted); font-size: 1.1rem; }
+.watch-btn.on { color: var(--cx-accent); }
+.coin-badge { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--cx-panel-2);
+  border: 1px solid var(--cx-line); font-size: .65rem; font-weight: 700; margin-right: .6rem; }
+.chart-box { position: relative; height: 340px; }
+.pie-box { position: relative; height: 300px; }
+.empty-state { padding: 2.5rem 1rem; text-align: center; color: var(--cx-muted); }
+
+/* responsive */
+@media (min-width: 992px) {
+  .cx-sidebar { transform: none; }
+  .cx-main { margin-left: 240px; }
+  #sidebar-toggle { display: none; }
+}
+@media (max-width: 575px) { .cx-content { padding: 1rem; } .cx-stat-value { font-size: 1.2rem; } .chart-box { height: 260px; } }
+@media (prefers-reduced-motion: reduce) { .cx-sidebar { transition: none; } }

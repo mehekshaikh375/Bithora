@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}BIETHSO | Portfolio{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div><h1 class="h3 mb-0">Portfolio</h1><div class="text-secondary small">Simulated holdings valued at current market prices</div></div>
+  <div id="source-badge"></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Portfolio value</div><div class="cx-stat-value" id="p-total">—</div></div></div>
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Available virtual cash</div><div class="cx-stat-value" id="p-cash">—</div></div></div>
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Invested in holdings</div><div class="cx-stat-value" id="p-invested">—</div></div></div>
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Total profit / loss</div><div class="cx-stat-value" id="p-pnl">—</div><div class="small" id="p-pnl-pct"></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="cx-card p-3"><h2 class="h6">Asset allocation</h2><div class="pie-box"><canvas id="alloc-chart"></canvas></div></div></div>
+  <div class="col-lg-8"><div class="cx-card">
+    <div class="d-flex justify-content-between p-3 pb-0"><h2 class="h6 mb-0">Holdings</h2>
+      <span class="small text-secondary">Unrealized <span id="p-unreal"></span> · Realized <span id="p-real"></span></span></div>
+    <div class="table-responsive"><table class="table">
+      <thead><tr><th>Coin</th><th class="text-end">Quantity</th><th class="text-end">Avg buy</th><th class="text-end">Price</th><th class="text-end">Value</th><th class="text-end">P/L</th><th></th></tr></thead>
+      <tbody id="holdings"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+    </table></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/portfolio.js') }}"></script>
+{% endblock %}
+

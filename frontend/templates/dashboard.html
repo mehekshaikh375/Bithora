@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}BIETHSO | Market Overview{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div><h1 class="h3 mb-0">Market overview</h1><div class="text-secondary small">Top cryptocurrencies by market cap, in USD</div></div>
+  <div id="source-badge"><span class="badge text-bg-secondary">Loading…</span></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Tracked coins</div><div class="cx-stat-value" id="stat-count">—</div></div></div>
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Total market cap</div><div class="cx-stat-value" id="stat-cap">—</div></div></div>
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">24h volume</div><div class="cx-stat-value" id="stat-vol">—</div></div></div>
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Last updated</div><div class="cx-stat-value fs-6 pt-2" id="stat-time">—</div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6"><div class="cx-card p-3"><h2 class="h6 text-up mb-2"><i class="bi bi-arrow-up-right"></i> Top gainers (24h)</h2><div id="gainers"></div></div></div>
+  <div class="col-lg-6"><div class="cx-card p-3"><h2 class="h6 text-down mb-2"><i class="bi bi-arrow-down-right"></i> Top losers (24h)</h2><div id="losers"></div></div></div>
+</div>
+
+<div class="cx-card">
+  <div class="d-flex flex-wrap gap-2 p-3 border-bottom" style="border-color: var(--cx-line) !important">
+    <input id="search" class="form-control" style="max-width: 280px" placeholder="Search name or symbol" aria-label="Search coins">
+    <button class="btn btn-ghost ms-auto" id="refresh"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+  </div>
+  <div class="table-responsive">
+    <table class="table">
+      <thead><tr>
+        <th></th><th data-sort="rank">#</th><th data-sort="name">Coin</th>
+        <th class="text-end" data-sort="price">Price</th><th class="text-end" data-sort="change_24h">24h</th>
+        <th class="text-end">7d</th><th class="text-end" data-sort="market_cap">Market cap</th>
+        <th class="text-end" data-sort="volume">Volume (24h)</th><th></th>
+      </tr></thead>
+      <tbody id="coin-rows"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}
+

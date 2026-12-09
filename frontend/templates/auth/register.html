@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}BIETHSO | Create account{% endblock %}
+{% block content %}
+<div class="cx-card p-4 mx-auto mt-4" style="max-width: 420px">
+  <h1 class="h4 mb-3">Create your account</h1>
+  <form id="auth-form" novalidate>
+    <div class="mb-3"><label class="form-label" for="username">Username</label><input id="username" class="form-control" autocomplete="username" required></div>
+    <div class="mb-3"><label class="form-label" for="email">Email</label><input id="email" type="email" class="form-control" autocomplete="email" required></div>
+    <div class="mb-3"><label class="form-label" for="password">Password</label><input id="password" type="password" class="form-control" autocomplete="new-password" required>
+      <div class="form-text">At least 8 characters, with a letter and a number.</div></div>
+    <button class="btn btn-up w-100" id="submit">Create account</button>
+  </form>
+  <div class="small text-secondary mt-3">Already registered? <a href="/login">Log in</a>. Trading is simulated; no real money is involved.</div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+$("auth-form").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("submit").disabled = true;
+  try {
+    await api("POST", "/api/auth/register", { username: $("username").value, email: $("email").value, password: $("password").value });
+    location.href = "/";
+  } catch (err) { showAlert(err.message); $("submit").disabled = false; }
+});
+</script>{% endblock %}
+

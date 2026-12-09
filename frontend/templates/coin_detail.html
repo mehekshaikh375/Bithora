@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}BIETHSO| {{ coin_id }}{% endblock %}
+{% block content %}
+<div id="coin-root" data-coin="{{ coin_id }}">
+  <a class="text-secondary text-decoration-none small" href="/"><i class="bi bi-arrow-left"></i> Market</a>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 my-3">
+    <div>
+      <h1 class="h3 mb-1" id="coin-title">Loading…</h1>
+      <div><span class="fs-2 fw-semibold num" id="coin-price">—</span> <span class="ms-2" id="coin-change"></span></div>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-ghost" id="watch-toggle"><i class="bi bi-star"></i> Watch</button>
+      <a class="btn btn-up" id="trade-link" href="/trade">Trade</a>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">24h high</div><div class="cx-stat-value fs-5" id="d-high">—</div></div></div>
+    <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">24h low</div><div class="cx-stat-value fs-5" id="d-low">—</div></div></div>
+    <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Market cap</div><div class="cx-stat-value fs-5" id="d-cap">—</div></div></div>
+    <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Volume (24h)</div><div class="cx-stat-value fs-5" id="d-vol">—</div></div></div>
+  </div>
+
+  <div class="cx-card p-3 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <h2 class="h6 mb-0">Price history</h2>
+      <div class="btn-group" id="range-buttons">
+        <button class="btn btn-ghost btn-sm" data-days="1">24H</button>
+        <button class="btn btn-ghost btn-sm active" data-days="7">7D</button>
+        <button class="btn btn-ghost btn-sm" data-days="30">30D</button>
+        <button class="btn btn-ghost btn-sm" data-days="90">90D</button>
+        <button class="btn btn-ghost btn-sm" data-days="365">1Y</button>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="price-chart"></canvas></div>
+    <div class="small text-secondary mt-2" id="chart-note"></div>
+  </div>
+
+  <div class="cx-card p-3">
+    <h2 class="h6 mb-3">Price change</h2>
+    <div class="row text-center g-3">
+      <div class="col-3"><div class="cx-stat-label">1h</div><div id="c-1h"></div></div>
+      <div class="col-3"><div class="cx-stat-label">24h</div><div id="c-24h"></div></div>
+      <div class="col-3"><div class="cx-stat-label">7d</div><div id="c-7d"></div></div>
+      <div class="col-3"><div class="cx-stat-label">30d</div><div id="c-30d"></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/coin_detail.js') }}"></script>
+{% endblock %}
+

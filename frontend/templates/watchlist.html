@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}BIETHSO | Watchlist{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Watchlist</h1>
+<div class="text-secondary small mb-4">Coins you follow, with their latest prices.</div>
+<div class="cx-card"><div class="table-responsive"><table class="table">
+  <thead><tr><th>Coin</th><th class="text-end">Price</th><th class="text-end">24h</th><th class="text-end">Market cap</th><th></th></tr></thead>
+  <tbody id="rows"><tr><td colspan="5" class="empty-state">Loading…</td></tr></tbody>
+</table></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/watchlist.js') }}"></script>{% endblock %}
+

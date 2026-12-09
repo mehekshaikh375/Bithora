@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}BIETHSO | Transactions{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Transactions</h1>
+<div class="text-secondary small mb-4">Every simulated order attempt, including rejected ones.</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Successful</div><div class="cx-stat-value text-up" id="m-ok">—</div><div class="small text-secondary" id="m-rate"></div></div></div>
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Failed</div><div class="cx-stat-value text-down" id="m-fail">—</div></div></div>
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Simulated orders (all virtual)</div><div class="cx-stat-value" id="m-sim">—</div><div class="small text-secondary" id="m-split"></div></div></div>
+  <div class="col-6 col-lg-3"><div class="cx-card p-3"><div class="cx-stat-label">Simulated volume</div><div class="cx-stat-value" id="m-vol">—</div></div></div>
+</div>
+<div class="cx-card">
+  <div class="d-flex flex-wrap gap-2 p-3">
+    <select id="f-coin" class="form-select w-auto" aria-label="Coin"><option value="">All coins</option></select>
+    <select id="f-type" class="form-select w-auto" aria-label="Type"><option value="">Buy &amp; sell</option><option value="buy">Buy</option><option value="sell">Sell</option></select>
+    <select id="f-status" class="form-select w-auto" aria-label="Status"><option value="">All statuses</option><option value="success">Successful</option><option value="failed">Failed</option></select>
+  </div>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Date</th><th>Coin</th><th>Type</th><th class="text-end">Quantity</th><th class="text-end">Price</th><th class="text-end">Total</th><th class="text-end">Realized P/L</th><th>Status</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="8" class="empty-state">Loading…</td></tr></tbody>
+  </table></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/transactions.js') }}"></script>{% endblock %}
+
